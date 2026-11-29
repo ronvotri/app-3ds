@@ -1,0 +1,34 @@
+3DS AI Movie Converter v0.1.0 — QA
+==================================
+Environment: Linux container, Python 3.13, FFmpeg 7.1.5.
+
+PASS  Python source compilation (app.py, engine.py).
+PASS  JavaScript syntax check (Node).
+PASS  test_new_with_audio_and_subtitle: actual encode + decode, 800x240,
+      H.264 yuv420p, 24 fps, left_right metadata, AAC stereo, bright subtitle
+      pixels present on both eye images (Vietnamese UTF-8 source).
+PASS  test_old_profile: actual encode + decode, MPEG4 400x240, stereo metadata.
+PASS  test_half_sbs_swap_no_audio: actual encode + decode, correct swapped eyes,
+      audio omitted as selected.
+PASS  test_no_overwrite: unique output names.
+PASS  test_ai_command: checks invocation arguments (NOT AI inference).
+PASS  localhost HTML serving, token-authenticated state API, rejects unauthenticated
+      API, shutdown.
+PASS  end-to-end backend queue: add, auto-match subtitles, edit, start,
+      real FFmpeg conversion, persist result, metadata validation.
+PASS  supplied sample MKV ffprobe: H.264, 800x240, 24 fps, stereo_mode=left_right.
+
+NOT TESTED  AI inference with actual iw3 models/Torch GPU or CPU.
+            iw3 command options were checked against upstream source/README.
+NOT TESTED  Windows setup/downloads, PowerShell file/folder picker,
+            actual Windows browser interaction.
+BLOCKED     Browser UI smoke test: environment Chromium blocks localhost
+            navigation with ERR_BLOCKED_BY_ADMINISTRATOR. Backend API and
+            JavaScript syntax were tested independently.
+NOT TESTED  Playback and visual comfort on physical New/Old Nintendo 3DS.
+
+This is an experimental release, not a fully validated standalone executable.
+
+--- v0.1.1 ---
+PASS  6/6 unittest cases (Linux, local FFmpeg), including new AI preset CLI argument checks.
+NOT TESTED  Real iw3 inference; actual performance, Windows and 3DS hardware.

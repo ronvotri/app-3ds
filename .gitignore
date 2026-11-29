@@ -1,0 +1,9 @@
+data/
+engine/
+tools/
+__pycache__/
+*.pyc
+.3dswork_*/
+*.mkv
+*.mp4
+*.log
